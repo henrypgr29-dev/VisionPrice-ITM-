@@ -1,4 +1,5 @@
 <?php
+header('Content-Type: text/html; charset=utf-8');
 session_start();
 $config = require __DIR__ . '/config.php';
 
@@ -23,6 +24,7 @@ function db() {
   if ($pdo) return $pdo;
   $dsn = 'mysql:host=' . cfg('db_host') . ';dbname=' . cfg('db_name') . ';charset=utf8mb4';
   $pdo = new PDO($dsn, cfg('db_user'), cfg('db_pass'), [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+  $pdo->exec('SET NAMES utf8mb4');
   return $pdo;
 }
 function send_mail_local($to,$subject,$message) {
