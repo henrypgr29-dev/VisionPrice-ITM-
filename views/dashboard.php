@@ -9,32 +9,7 @@ $recent = $pdo->query('SELECT q.*, m.name AS module_name FROM quotes q LEFT JOIN
 
 ob_start(); ?>
 
-<style>
-  /* Clases adicionales para igualar el prototipo */
-  .kpi-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-  .kpi-header { display: flex; gap: 16px; align-items: center; }
-  .kpi-header .badge { width: 52px; height: 52px; border-radius: 14px; font-size: 24px; flex-shrink: 0; }
-  .kpi-details { border-top: 1px solid var(--border); padding-top: 14px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); align-items: center; }
-  
-  .bg-blue { background: #eff6ff; color: #2563eb; }
-  .bg-green { background: #f0fdf4; color: #16a34a; }
-  .bg-purple { background: #faf5ff; color: #9333ea; }
-  .bg-yellow { background: #fffbeb; color: #d97706; }
 
-  /* Gráfico simulado */
-  .chart-area { height: 180px; margin: 16px 0; background: repeating-linear-gradient(0deg, transparent, transparent 44px, #f1f5f9 45px); position: relative; }
-  .stat-box { display: flex; align-items: center; gap: 16px; border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; flex: 1; }
-  
-  /* Accesos rápidos y Actividad */
-  .quick-access-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-  .quick-btn { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 8px; border: 1px solid var(--border); border-radius: 14px; text-align: center; font-size: 12px; font-weight: 600; color: var(--text); background: #fff; transition: 0.2s; }
-  .quick-btn:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(29,78,216,0.08); }
-  .quick-btn svg { width: 24px; height: 24px; color: var(--primary); }
-
-  .activity-item { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
-  .activity-item:last-child { margin-bottom: 0; }
-  .activity-icon { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; font-weight: bold; flex-shrink: 0; }
-</style>
 
 <div class="grid cards">
   <div class="card kpi-card">

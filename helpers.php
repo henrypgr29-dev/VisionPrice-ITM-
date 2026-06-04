@@ -47,7 +47,7 @@ function header_html($title, $subtitle='') {
     echo '<div class="layout"><aside class="sidebar">';
     echo '<div class="brand"><div class="logo">VP</div><div><h1>VISION PRICE</h1><p>Sistema de visualización de componentes y precios</p></div></div>';
     echo '<nav class="nav">';
-    $links = ['dashboard'=>'Inicio','components'=>'Componentes','modules'=>'Módulos','pricing'=>'Precios','quotes'=>'Cotizaciones','visualizer'=>'Vista gráfica','users'=>'Usuarios','reports'=>'Reportes','settings'=>'Configuración'];
+    $links = ['dashboard'=>'Inicio','components'=>'Componentes','modules'=>'Módulos','pricing'=>'Precios','quotes'=>'Cotizaciones','users'=>'Usuarios','reports'=>'Reportes','settings'=>'Configuración'];
     foreach ($links as $k=>$label) {
       $cls = ($page === $k) ? 'active' : '';
       echo '<a class="'.$cls.'" href="'.e(base_url('index.php?page='.$k)).'">'.$label.'</a>';

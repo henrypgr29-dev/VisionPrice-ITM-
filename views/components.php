@@ -16,57 +16,10 @@ $items = $pdo->query('SELECT * FROM components ORDER BY id DESC LIMIT 6')->fetch
 ob_start(); ?>
 
 <style>
-  /* Tipografía y cabecera de página */
-  .page-header { margin-bottom: 24px; }
-  .page-header h2 { margin: 0 0 4px 0; font-size: 22px; color: var(--text); }
-  .page-header p { margin: 0; color: var(--muted); font-size: 14px; }
-
-  /* Barra de filtros y búsqueda */
-  .filters-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 16px; flex-wrap: wrap; }
-  .filters-left { display: flex; gap: 12px; flex: 1; }
-  .search-box { position: relative; width: 100%; max-width: 320px; }
-  .search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
-  .search-box input { width: 100%; padding: 10px 14px 10px 42px; border: 1px solid var(--border); border-radius: 8px; outline: none; font-size: 14px; }
-  .filter-select { padding: 10px 36px 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff url('data:image/svg+xml;utf8,<svg fill="none" stroke="%2364748b" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6"></path></svg>') no-repeat right 12px center; background-size: 16px; appearance: none; outline: none; font-size: 14px; min-width: 180px; color: var(--text); }
-
-  /* Contenedor principal de la tabla */
-  .table-container { background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.02); overflow: hidden; }
-  .table-container table { width: 100%; border-collapse: collapse; }
-  .table-container th { padding: 16px 20px; font-size: 13px; font-weight: 600; color: var(--text); text-align: left; border-bottom: 1px solid var(--border); background: #fff; text-transform: none; letter-spacing: normal; }
-  .table-container td { padding: 12px 20px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
-  .table-container tr:last-child td { border-bottom: none; }
-
-  /* Elementos de la tabla */
   .comp-img { width: 44px; height: 44px; object-fit: contain; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 4px; }
   .comp-name { font-weight: 600; color: var(--text); font-size: 14px; margin-bottom: 2px; }
   .comp-cat { font-size: 12px; color: var(--muted); }
   .comp-price { font-size: 14px; color: var(--text); }
-
-  /* Toggles y Estados */
-  .status-wrapper { display: flex; align-items: center; gap: 10px; }
-  .toggle { width: 38px; height: 22px; border-radius: 20px; position: relative; background: #cbd5e1; transition: 0.3s; display: inline-block; }
-  .toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; background: #fff; border-radius: 50%; transition: 0.3s; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
-  .toggle.active { background: var(--success); }
-  .toggle.active::after { transform: translateX(16px); }
-  
-  .badge-light { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
-  .badge-light.active { background: #dcfce7; color: #166534; }
-  .badge-light.inactive { background: #f1f5f9; color: #475569; }
-
-  /* Acciones */
-  .actions { display: flex; gap: 14px; align-items: center; }
-  .icon-btn { background: none; border: none; cursor: pointer; padding: 0; display: inline-flex; transition: 0.2s; }
-  .icon-btn.edit { color: var(--primary); }
-  .icon-btn.delete { color: var(--danger); }
-  .icon-btn:hover { opacity: 0.7; }
-
-  /* Paginación */
-  .pagination-bar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-top: 1px solid var(--border); background: #fff; }
-  .pagination-info { font-size: 13px; color: var(--muted); }
-  .page-numbers { display: flex; gap: 6px; align-items: center; }
-  .page-btn { min-width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 6px; background: #fff; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--text); text-decoration: none; }
-  .page-btn:hover { background: #f8fafc; }
-  .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 </style>
 
 <div class="page-header">

@@ -41,22 +41,8 @@ if ($activeModule) {
 ob_start(); ?>
 
 <style>
-  /* Cabecera y Barra de acciones */
-  .page-header { margin-bottom: 24px; }
-  .page-header h2 { margin: 0 0 4px 0; font-size: 22px; color: var(--text); }
-  .page-header p { margin: 0; color: var(--muted); font-size: 14px; }
-
-  .action-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 16px; }
-  .filters-left { display: flex; gap: 12px; flex: 1; }
-  .search-box { position: relative; width: 100%; max-width: 320px; }
-  .search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
-  .search-box input { width: 100%; padding: 10px 14px 10px 42px; border: 1px solid var(--border); border-radius: 8px; outline: none; font-size: 14px; }
-  .filter-select { padding: 10px 36px 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff url('data:image/svg+xml;utf8,<svg fill="none" stroke="%2364748b" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6"></path></svg>') no-repeat right 12px center; background-size: 16px; appearance: none; outline: none; font-size: 14px; min-width: 180px; }
-
-  /* Layout Maestro-Detalle */
   .module-layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
   
-  /* Lista Izquierda */
   .list-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 4px 12px rgba(15,23,42,0.02); }
   .list-header { padding: 16px 20px; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 15px; }
   .list-body { display: flex; flex-direction: column; padding: 12px; gap: 8px; max-height: 700px; overflow-y: auto; }
@@ -70,13 +56,7 @@ ob_start(); ?>
   .item-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .item-desc { font-size: 11px; color: var(--muted); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .item-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
-  
-  .badge-sm { padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 600; }
-  .badge-sm.activo { background: #dcfce7; color: #166534; }
-  .badge-sm.inactivo { background: #ffedd5; color: #c2410c; }
-  .badge-sm.borrador { background: #f1f5f9; color: #475569; }
 
-  /* Detalle Derecha */
   .detail-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 4px 12px rgba(15,23,42,0.02); }
   .detail-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
   .detail-title-group { display: flex; align-items: center; gap: 12px; }
@@ -91,25 +71,17 @@ ob_start(); ?>
   .detail-section-title { font-size: 14px; font-weight: 600; margin: 0 0 10px 0; }
   .detail-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 24px; }
 
-  /* Tabla de componentes reducida */
   .detail-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; border-style: hidden; box-shadow: 0 0 0 1px var(--border); }
   .detail-table th, .detail-table td { padding: 10px 14px; font-size: 12px; text-align: left; border-bottom: 1px solid var(--border); }
   .detail-table th { background: #f8fafc; font-weight: 600; color: var(--muted); }
   .detail-table tr:last-child td { border-bottom: none; }
 
-  /* Métricas de costos */
   .cost-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding-top: 24px; border-top: 1px solid var(--border); }
   .cost-card { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
   .cost-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
   .cost-info .label { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
   .cost-info .val { font-size: 16px; font-weight: 700; color: var(--text); }
 
-  .bg-blue { background: #eff6ff; color: #2563eb; }
-  .bg-green { background: #f0fdf4; color: #16a34a; }
-  .bg-purple { background: #faf5ff; color: #9333ea; }
-  .bg-yellow { background: #fffbeb; color: #d97706; }
-
-  /* Footer detalle */
   .detail-footer { margin-top: 24px; padding-top: 16px; display: flex; gap: 24px; font-size: 11px; color: var(--muted); border-top: 1px solid #f1f5f9; align-items: center; }
   .detail-footer span { display: flex; align-items: center; gap: 6px; }
 

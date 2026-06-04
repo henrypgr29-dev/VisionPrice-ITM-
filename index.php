@@ -130,7 +130,7 @@ $page = $_GET['page'] ?? (is_login() ? 'dashboard' : 'login');
 if (!is_login() && !in_array($page, ['login','register','forgot','reset'], true)) redirect('index.php?page=login');
 if (is_login() && in_array($page, ['login','register','forgot','reset'], true)) redirect('index.php?page=dashboard');
 
-$allowed = ['login','register','forgot','reset','dashboard','components','modules','pricing','quotes','visualizer','users','reports','settings'];
+$allowed = ['login','register','forgot','reset','dashboard','components','modules','pricing','quotes','users','reports','settings'];
 if (!in_array($page, $allowed, true)) {
   page_wrap('Dashboard','Resumen general','<div class="card">Página no encontrada</div>');
   exit;
