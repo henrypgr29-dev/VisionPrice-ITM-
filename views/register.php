@@ -1,0 +1,5 @@
+<?php
+header_html('Registro');
+echo '<div class="login"><section class="login-left"><div class="content"><div class="logo">VP</div><h1>Crear cuenta</h1><p>Registro para vendedores, soporte o usuarios autorizados del sistema.</p></div></section><section class="login-right"><div class="auth"><h2>Registro</h2><p>Crea una nueva cuenta para acceder al sistema.</p><form method="post"><input type="hidden" name="action" value="register">'.csrf_field().'<div class="field"><label>Nombre completo</label><input type="text" name="name" required></div><div class="field"><label>Correo electrónico</label><input type="email" name="email" required></div><div class="field"><label>Contraseña</label><input type="password" name="password" required></div><div class="field"><label>Confirmar contraseña</label><input type="password" name="confirm" required></div><button class="btn primary" style="width:100%">Crear cuenta</button></form><div class="row" style="margin-top:12px"><a class="btn outline" href="'.e(base_url('index.php?page=login')).'">Volver al login</a></div></div></section></div>';
+footer_html(false);
+exit;
