@@ -16,7 +16,7 @@ $items = $pdo->query('SELECT * FROM components ORDER BY id DESC LIMIT 6')->fetch
 ob_start(); ?>
 
 <style>
-  .comp-img { width: 44px; height: 44px; object-fit: contain; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 4px; }
+  .comp-img { width: 44px; height: 44px; object-fit: contain; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 4px; }
   .comp-name { font-weight: 600; color: var(--text); font-size: 14px; margin-bottom: 2px; }
   .comp-cat { font-size: 12px; color: var(--muted); }
   .comp-price { font-size: 14px; color: var(--text); }
@@ -42,8 +42,8 @@ ob_start(); ?>
       <option>Inactivo</option>
     </select>
   </div>
-  <a href="?page=components&add=1" class="btn primary" style="border-radius:8px; padding:10px 16px; font-weight:500;">
-    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+  <a href="?page=components&add=1" class="btn primary">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
     Nuevo componente
   </a>
 </div>

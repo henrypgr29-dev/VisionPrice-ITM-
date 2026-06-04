@@ -38,7 +38,7 @@ ob_start(); ?>
   .col-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--text); }
 
   .mod-preview { display: flex; gap: 16px; align-items: stretch; margin-bottom: 24px; }
-  .mod-img { width: 110px; height: 110px; object-fit: contain; background: #f8fafc; border-radius: 10px; border: 1px solid var(--border); padding: 8px; flex-shrink: 0; }
+  .mod-img { width: 110px; height: 110px; object-fit: contain; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border); padding: 8px; flex-shrink: 0; }
   .mod-info { display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
   .mod-info-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .mod-info h4 { margin: 0 0 6px; font-size: 15px; }
@@ -48,7 +48,7 @@ ob_start(); ?>
   .comp-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); gap: 12px; }
   .comp-row:last-child { border-bottom: none; padding-bottom: 0; }
   .comp-left { display: flex; align-items: center; gap: 12px; }
-  .comp-mini-img { width: 32px; height: 32px; object-fit: contain; background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 2px; }
+  .comp-mini-img { width: 32px; height: 32px; object-fit: contain; background: #f8fafc; border: 1px solid var(--border); border-radius: 4px; padding: 2px; }
   .comp-name { font-size: 13px; font-weight: 500; color: var(--text); }
   .comp-price { font-size: 13px; color: var(--text); }
 
@@ -62,7 +62,7 @@ ob_start(); ?>
   .cost-list { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 24px; }
   .cost-item { display: flex; align-items: center; gap: 16px; padding: 16px; border-bottom: 1px solid var(--border); }
   .cost-item:last-child { border-bottom: none; background: #f8fafc; border-radius: 0 0 12px 12px; }
-  .cost-item .cost-icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
+
   .cost-info .label { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
   .cost-info .val { font-size: 16px; font-weight: 700; color: var(--text); }
   .cost-item:last-child .val { color: var(--primary); font-size: 18px; }
@@ -191,47 +191,47 @@ ob_start(); ?>
 
   <div>
     <div class="info-alert" style="background: var(--panel); border-color: var(--border); color: var(--muted);">
-      <svg width="20" height="20" fill="none" stroke="#3b82f6" stroke-width="2" flex-shrink="0"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+      <svg width="20" height="20" fill="none" stroke="#3b82f6" stroke-width="2" flex-shrink="0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
       <div>Precios actualizados al <?= date('d/m/Y h:i a') ?>.</div>
     </div>
 
     <div class="cost-list">
       <div class="cost-item">
-        <div class="cost-icon bg-blue"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg></div>
+        <div class="cost-icon bg-blue"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg></div>
         <div class="cost-info"><div class="label">Precio base</div><div class="val"><?= money($totalBase) ?></div></div>
       </div>
       <div class="cost-item">
-        <div class="cost-icon bg-green"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 9.36l-7.1 7.1a1 1 0 0 1-1.4 0l-2.8-2.8a1 1 0 0 1 0-1.4l7.1-7.1a6 6 0 0 1 9.36-7.94l-3.77 3.77z"></path></svg></div>
+        <div class="cost-icon bg-green"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 9.36l-7.1 7.1a1 1 0 0 1-1.4 0l-2.8-2.8a1 1 0 0 1 0-1.4l7.1-7.1a6 6 0 0 1 9.36-7.94l-3.77 3.77z"></path></svg></div>
         <div class="cost-info"><div class="label">Costo de mano de obra</div><div class="val"><?= money($labor) ?></div></div>
       </div>
       <div class="cost-item">
-        <div class="cost-icon bg-purple"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
+        <div class="cost-icon bg-purple"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
         <div class="cost-info"><div class="label">Costo de instalación</div><div class="val"><?= money($installation) ?></div></div>
       </div>
       <div class="cost-item">
-        <div class="cost-icon bg-yellow"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+        <div class="cost-icon bg-yellow"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
         <div class="cost-info"><div class="label">Precio total estimado</div><div class="val"><?= money($totalFinal) ?></div></div>
       </div>
     </div>
 
     <h3 class="col-title">Acciones</h3>
     <button type="submit" class="btn primary btn-block">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
       Generar cotización
     </button>
     <button type="button" class="btn outline btn-block">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
       Enviar por correo
     </button>
     <button type="button" class="btn outline btn-block">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
       Imprimir cotización
     </button>
   </div>
 </form>
 
 <div class="info-alert" style="margin-top: 24px; margin-bottom: 0;">
-  <svg width="20" height="20" fill="none" stroke="#3b82f6" stroke-width="2" flex-shrink="0"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+  <svg width="20" height="20" fill="none" stroke="#3b82f6" stroke-width="2" flex-shrink="0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
   <div>Cotización válida por 7 días. Los precios pueden variar sin previo aviso.</div>
 </div>
 

@@ -12,19 +12,19 @@ $totalMargin = (float)$pdo->query('SELECT COALESCE(SUM(margin),0) FROM component
 ob_start(); ?>
 
 <style>
-  .price-input { width: 90px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; outline: none; background: var(--panel); transition: .2s; text-align: right }
+  .price-input { width: 90px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; outline: none; background: var(--panel); transition: .2s; text-align: right }
   .price-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29,78,216,.12) }
   .price-name { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 2px }
   .price-cat { font-size: 12px; color: var(--muted) }
   .price-img { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; border: 1px solid var(--border); padding: 3px; background: #f8fafc; flex-shrink: 0 }
   .price-row { display: flex; align-items: center; gap: 10px }
 
-  .save-inline { padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--primary); color: #fff; border: none; cursor: pointer; transition: .2s; white-space: nowrap }
+  .save-inline { padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; background: var(--primary); color: #fff; border: none; cursor: pointer; transition: .2s; white-space: nowrap }
   .save-inline:hover { background: #1e40af }
 
   .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
-  .stat-card { display: flex; align-items: center; gap: 14px; border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: var(--panel) }
-  .stat-card .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; font-size: 20px; font-weight: 700 }
+  .stat-card { display: flex; align-items: center; gap: 14px; border: 1px solid var(--border); border-radius: 8px; padding: 16px; background: var(--panel) }
+  .stat-card .icon { width: 42px; height: 42px; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0; font-size: 20px; font-weight: 700 }
   .stat-card .info .label { font-size: 11px; color: var(--muted); margin-bottom: 2px }
   .stat-card .info .val { font-size: 18px; font-weight: 800; color: var(--text) }
 

@@ -43,7 +43,7 @@ ob_start(); ?>
 <style>
   .module-layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
   
-  .list-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 4px 12px rgba(15,23,42,0.02); }
+  .list-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 4px 12px rgba(15,23,42,0.02); }
   .list-header { padding: 16px 20px; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 15px; }
   .list-body { display: flex; flex-direction: column; padding: 12px; gap: 8px; max-height: 700px; overflow-y: auto; }
   
@@ -51,13 +51,13 @@ ob_start(); ?>
   .module-item:hover { background: #f8fafc; }
   .module-item.active { background: #eff6ff; border-color: #bfdbfe; }
   
-  .item-img { width: 48px; height: 48px; object-fit: contain; background: #fff; border: 1px solid var(--border); border-radius: 8px; flex-shrink: 0; padding: 4px; }
+  .item-img { width: 48px; height: 48px; object-fit: contain; background: #fff; border: 1px solid var(--border); border-radius: 4px; flex-shrink: 0; padding: 4px; }
   .item-content { flex: 1; min-width: 0; }
   .item-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .item-desc { font-size: 11px; color: var(--muted); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .item-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
 
-  .detail-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 4px 12px rgba(15,23,42,0.02); }
+  .detail-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(15,23,42,0.02); }
   .detail-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
   .detail-title-group { display: flex; align-items: center; gap: 12px; }
   .detail-title { font-size: 20px; font-weight: 700; margin: 0; }
@@ -66,7 +66,7 @@ ob_start(); ?>
   .detail-body { display: flex; gap: 32px; margin-bottom: 32px; }
   .detail-main { flex: 1; }
   .detail-image-box { width: 220px; flex-shrink: 0; display: grid; place-items: center; }
-  .detail-image-box img { max-width: 100%; height: auto; border-radius: 12px; }
+  .detail-image-box img { max-width: 100%; height: auto; border-radius: 8px; }
 
   .detail-section-title { font-size: 14px; font-weight: 600; margin: 0 0 10px 0; }
   .detail-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 24px; }
@@ -77,8 +77,8 @@ ob_start(); ?>
   .detail-table tr:last-child td { border-bottom: none; }
 
   .cost-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding-top: 24px; border-top: 1px solid var(--border); }
-  .cost-card { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-  .cost-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
+  .cost-card { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+
   .cost-info .label { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
   .cost-info .val { font-size: 16px; font-weight: 700; color: var(--text); }
 
@@ -101,7 +101,7 @@ ob_start(); ?>
 <div class="action-bar">
   <div class="filters-left">
     <div class="search-box">
-      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       <input type="text" placeholder="Buscar módulo...">
     </div>
     <select class="filter-select">
@@ -110,8 +110,8 @@ ob_start(); ?>
       <option>Inactivo</option>
     </select>
   </div>
-  <a href="?page=modules&add=1" class="btn primary" style="border-radius:8px; padding:10px 16px; font-weight:500;">
-    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+  <a href="?page=modules&add=1" class="btn primary">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
     Nuevo módulo
   </a>
 </div>
@@ -132,7 +132,7 @@ ob_start(); ?>
         </div>
         <div class="item-actions">
           <span class="badge-sm <?= $statusLower ?>"><?= e($m['status'] ?? 'Activo') ?></span>
-          <svg width="16" height="16" fill="none" stroke="#94a3b8" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          <svg width="16" height="16" fill="none" stroke="#94a3b8" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </div>
       </a>
       <?php endforeach; ?>
@@ -140,8 +140,8 @@ ob_start(); ?>
     
     <div style="padding: 12px; border-top: 1px solid var(--border); display: flex; justify-content: center; gap: 6px;">
         <button class="btn outline" style="padding: 6px 10px; font-size:12px;">&lt;</button>
-        <button class="btn primary" style="padding: 6px 12px; font-size:12px; border-radius:8px;">1</button>
-        <button class="btn outline" style="padding: 6px 12px; font-size:12px; border-radius:8px;">2</button>
+        <button class="btn primary" style="padding: 6px 12px; font-size:12px;">1</button>
+        <button class="btn outline" style="padding: 6px 12px; font-size:12px;">2</button>
         <button class="btn outline" style="padding: 6px 10px; font-size:12px;">&gt;</button>
     </div>
   </div>
@@ -162,15 +162,15 @@ ob_start(); ?>
         <span class="badge-sm <?= $statusLower ?>" style="padding: 4px 10px; font-size:11px;"><?= e($activeModule['status'] ?? 'Activo') ?></span>
       </div>
       <div class="detail-actions">
-        <a href="?page=modules&edit=<?= $activeModule['id'] ?>" class="btn primary" style="padding:8px 14px; font-size:13px; border-radius:8px;">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> Editar
+        <a href="?page=modules&edit=<?= $activeModule['id'] ?>" class="btn primary" style="padding:8px 14px; font-size:13px;">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> Editar
         </a>
         <form method="post" style="margin:0;">
           <?= csrf_field() ?>
           <input type="hidden" name="action" value="delete_module">
           <input type="hidden" name="id" value="<?= $activeModule['id'] ?>">
-          <button type="submit" class="btn danger" data-confirm="¿Eliminar este módulo?" style="padding:8px 14px; font-size:13px; border-radius:8px; background:#ef4444;">
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Eliminar
+          <button type="submit" class="btn danger" data-confirm="¿Eliminar este módulo?" style="padding:8px 14px; font-size:13px;">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Eliminar
           </button>
         </form>
       </div>
@@ -212,26 +212,26 @@ ob_start(); ?>
 
     <div class="cost-grid">
       <div class="cost-card">
-        <div class="cost-icon bg-blue"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg></div>
+        <div class="cost-icon bg-blue"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg></div>
         <div class="cost-info"><div class="label">Precio base</div><div class="val"><?= money($precioBase) ?></div></div>
       </div>
       <div class="cost-card">
-        <div class="cost-icon bg-green"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 9.36l-7.1 7.1a1 1 0 0 1-1.4 0l-2.8-2.8a1 1 0 0 1 0-1.4l7.1-7.1a6 6 0 0 1 9.36-7.94l-3.77 3.77z"></path></svg></div>
+        <div class="cost-icon bg-green"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 9.36l-7.1 7.1a1 1 0 0 1-1.4 0l-2.8-2.8a1 1 0 0 1 0-1.4l7.1-7.1a6 6 0 0 1 9.36-7.94l-3.77 3.77z"></path></svg></div>
         <div class="cost-info"><div class="label">Costo de mano de obra</div><div class="val"><?= money($costoManoObra) ?></div></div>
       </div>
       <div class="cost-card">
-        <div class="cost-icon bg-purple"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
+        <div class="cost-icon bg-purple"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
         <div class="cost-info"><div class="label">Costo de instalación</div><div class="val"><?= money($costoInstalacion) ?></div></div>
       </div>
       <div class="cost-card">
-        <div class="cost-icon bg-yellow"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+        <div class="cost-icon bg-yellow"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
         <div class="cost-info"><div class="label">Precio total estimado</div><div class="val"><?= money($precioTotal) ?></div></div>
       </div>
     </div>
 
     <div class="detail-footer">
-      <span><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> Fecha de creación: <?= date('d/m/Y h:i a', strtotime($activeModule['created_at'] ?? 'now')) ?></span>
-      <span><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Creado por: Administrador</span>
+      <span><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> Fecha de creación: <?= date('d/m/Y h:i a', strtotime($activeModule['created_at'] ?? 'now')) ?></span>
+      <span><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Creado por: Administrador</span>
     </div>
   </div>
   <?php else: ?>

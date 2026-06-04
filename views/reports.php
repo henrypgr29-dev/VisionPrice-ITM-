@@ -17,60 +17,8 @@ $latest = $pdo->query('SELECT q.quote_code, q.customer_name, q.total, q.status, 
 ob_start(); ?>
 
 <style>
-  /* Filtros superiores específicos de reportes */
   .report-filters { display: flex; gap: 12px; align-items: center; flex: 1; }
   .date-picker { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); font-size: 14px; color: var(--text); }
-  
-  /* Tarjetas KPI mejoradas */
-  .kpi-card { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-  .kpi-top { display: flex; align-items: center; gap: 12px; }
-  .kpi-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
-  .kpi-info .label { font-size: 13px; color: var(--text); font-weight: 500; }
-  .kpi-info .val { font-size: 26px; font-weight: 800; color: var(--text); margin-top: 4px; }
-  .kpi-trend { font-size: 12px; font-weight: 500; color: var(--muted); display: flex; align-items: center; gap: 4px; margin-top: auto; }
-  .trend-up { color: var(--success); }
-
-  /* Estilos para contenedores de gráficos */
-  .chart-card { display: flex; flex-direction: column; height: 100%; }
-  .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-  .chart-title { font-size: 15px; font-weight: 600; color: var(--text); margin: 0; }
-  
-  /* SVG Charts (Líneas y Áreas) */
-  .svg-chart { width: 100%; height: 180px; overflow: visible; }
-  .svg-grid line { stroke: var(--border); stroke-dasharray: 4; }
-  .svg-grid text { fill: var(--muted); font-size: 10px; }
-  
-  /* Gráfico de Dona (CSS) */
-  .donut-container { display: flex; align-items: center; gap: 24px; padding: 10px 0; }
-  .donut-chart { width: 140px; height: 140px; border-radius: 50%; background: conic-gradient(#3b82f6 0% 35%, #f59e0b 35% 65%, #10b981 65% 86%, #ef4444 86% 93%, #8b5cf6 93% 100%); position: relative; display: grid; place-items: center; }
-  .donut-hole { width: 90px; height: 90px; background: var(--panel); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .donut-hole span { font-size: 11px; color: var(--muted); }
-  .donut-hole strong { font-size: 20px; font-weight: 800; color: var(--text); }
-  
-  /* Leyenda del Dona */
-  .legend { display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
-  .legend-item span { display: flex; align-items: center; gap: 8px; color: var(--text); font-weight: 500; }
-  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
-  .legend-val { color: var(--muted); }
-
-  /* Barras de progreso de Módulos */
-  .module-ranking { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
-  .rank-item { display: flex; align-items: center; gap: 12px; font-size: 12px; }
-  .rank-num { width: 16px; color: var(--muted); font-weight: 600; text-align: right; }
-  .rank-name { width: 140px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rank-bar-bg { flex: 1; height: 6px; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
-  .rank-bar-fill { height: 100%; background: var(--primary); border-radius: 4px; }
-  .rank-val { width: 60px; text-align: right; color: var(--muted); }
-
-  /* Tabla y Alerta */
-  .grid-bottom { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-top: 16px; }
-  .table-link { color: var(--primary); font-size: 13px; font-weight: 600; display: inline-block; margin-top: 16px; }
-  .info-alert { display: flex; gap: 12px; background: #eff6ff; padding: 16px; border-radius: 12px; border: 1px solid #bfdbfe; color: #1e40af; font-size: 13px; align-items: flex-start; }
-
-  @media (max-width: 1200px) {
-    .grid-bottom { grid-template-columns: 1fr; }
-  }
 </style>
 
 <div class="page-header">
@@ -81,9 +29,9 @@ ob_start(); ?>
 <div class="action-bar">
   <div class="report-filters">
     <div class="date-picker">
-      <svg width="16" height="16" fill="none" stroke="var(--muted)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <svg width="16" height="16" fill="none" stroke="var(--muted)" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
       01/05/2026 - 12/05/2026
-      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:8px; color:var(--muted);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:8px; color:var(--muted);" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
     </div>
     <select class="filter-select" style="min-width: 160px;">
       <option>Todos los módulos</option>
@@ -93,7 +41,7 @@ ob_start(); ?>
     </select>
   </div>
   <button class="btn outline" style="color:var(--primary); font-weight:600; border-color:var(--border);">
-    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
     Exportar
   </button>
 </div>
@@ -101,7 +49,7 @@ ob_start(); ?>
 <div class="grid cards">
   <div class="card kpi-card">
     <div class="kpi-top">
-      <div class="kpi-icon bg-blue"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16h12V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
+      <div class="kpi-icon bg-blue"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16h12V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
       <div class="kpi-info"><div class="label">Cotizaciones generadas</div><div class="val"><?= $quotesTotal ?></div></div>
     </div>
     <div class="kpi-trend"><span class="trend-up">↑ 18.2%</span> vs. periodo anterior</div>
@@ -109,7 +57,7 @@ ob_start(); ?>
   
   <div class="card kpi-card">
     <div class="kpi-top">
-      <div class="kpi-icon bg-green"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div>
+      <div class="kpi-icon bg-green"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div>
       <div class="kpi-info"><div class="label">Ventas confirmadas</div><div class="val"><?= $salesCount ?></div></div>
     </div>
     <div class="kpi-trend"><span class="trend-up">↑ 12.5%</span> vs. periodo anterior</div>
@@ -117,7 +65,7 @@ ob_start(); ?>
 
   <div class="card kpi-card">
     <div class="kpi-top">
-      <div class="kpi-icon bg-purple"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+      <div class="kpi-icon bg-purple"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
       <div class="kpi-info"><div class="label">Ingresos totales</div><div class="val"><?= money($income) ?></div></div>
     </div>
     <div class="kpi-trend"><span class="trend-up">↑ 22.8%</span> vs. periodo anterior</div>
@@ -125,7 +73,7 @@ ob_start(); ?>
 
   <div class="card kpi-card">
     <div class="kpi-top">
-      <div class="kpi-icon bg-yellow"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg></div>
+      <div class="kpi-icon bg-yellow"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg></div>
       <div class="kpi-info"><div class="label">Ticket promedio</div><div class="val"><?= money($avgTicket) ?></div></div>
     </div>
     <div class="kpi-trend"><span class="trend-up">↑ 8.6%</span> vs. periodo anterior</div>
@@ -269,7 +217,7 @@ ob_start(); ?>
     </div>
 
     <div class="info-alert">
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" flex-shrink="0"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" flex-shrink="0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
       <div>Los datos mostrados corresponden al rango de fechas seleccionado y se actualizan en tiempo real.</div>
     </div>
   </div>
