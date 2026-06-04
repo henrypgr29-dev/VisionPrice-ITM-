@@ -45,7 +45,7 @@ function header_html($title, $subtitle='') {
   echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.e($title).' | '.e(cfg('app_name')).'</title><link rel="stylesheet" href="'.e(base_url('style.css')).'"></head><body>';
   if ($u) {
     echo '<div class="layout"><aside class="sidebar">';
-    echo '<div class="brand"><div class="logo">VP</div><div><h1>VISION PRICE</h1><p>Sistema de visualización de componentes y precios</p></div></div>';
+    echo '<div class="brand"><img src="'.e(base_url('logo.svg')).'" alt="VP" class="logo"><div><h1>VISION PRICE</h1><p>Sistema de visualización de componentes y precios</p></div></div>';
     echo '<nav class="nav">';
     $links = ['dashboard'=>'Inicio','components'=>'Componentes','modules'=>'Módulos','pricing'=>'Precios','quotes'=>'Cotizaciones','users'=>'Usuarios','reports'=>'Reportes','settings'=>'Configuración'];
     foreach ($links as $k=>$label) {
@@ -53,7 +53,7 @@ function header_html($title, $subtitle='') {
       echo '<a class="'.$cls.'" href="'.e(base_url('index.php?page='.$k)).'">'.$label.'</a>';
     }
     echo '</nav><div class="footer"><form method="post" action="'.e(base_url('index.php?page='.$page)).'">'.csrf_field().'<input type="hidden" name="action" value="logout"><button class="btn outline" style="width:100%">Cerrar sesión</button></form></div></aside><main class="main">';
-    echo '<div class="topbar"><div><div class="small muted">Panel de administración</div><strong>'.e($subtitle ?: $title).'</strong></div><div class="row"><span class="pill">'.e($u['role']).'</span><span class="pill">'.e($u['name']).'</span></div></div>';
+    echo '<div class="topbar"><div><div class="small muted">Panel de administración</div><strong>'.e($subtitle ?: $title).'</strong></div><div style="display:flex;align-items:center;gap:12px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="background:#eef2ff;border-radius:8px;padding:6px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><div><div style="font-size:14px;font-weight:600;line-height:1.2">'.e($u['name']).'</div><div style="font-size:12px;color:var(--muted)">'.e($u['role']).'</div></div></div></div>';
   }
   if ($flash) echo '<div class="flash '.e($flash['type']).'">'.e($flash['msg']).'</div>';
 }
