@@ -60,6 +60,10 @@ function header_html($title, $subtitle='') {
 
 function footer_html($logged=true) { echo $logged ? '</main></div>' : ''; echo '<script src="'.e(base_url('app.js')).'"></script></body></html>'; }
 
+function placeholder_img($text, $cat = '', $size = 80) {
+  return base_url('img.php?text=' . urlencode($text) . '&cat=' . urlencode($cat) . '&size=' . (int)$size);
+}
+
 function page_wrap($title, $subtitle, $content) {
   header_html($title, $subtitle);
   echo $content;
