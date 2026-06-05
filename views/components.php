@@ -20,8 +20,31 @@ if (($_POST['action'] ?? '') === 'delete_component' && !empty($_POST['id'])) {
 }
 
 // Obtener componentes (simulando paginación para el diseño)
-$totalComponents = (int)$pdo->query('SELECT COUNT(*) FROM components')->fetchColumn();
-$items = $pdo->query('SELECT * FROM components ORDER BY id DESC LIMIT 6')->fetchAll();
+$totalComponents = (int)$pdo->query(
+    'SELECT COUNT(*) FROM components'
+)->fetchColumn();
+
+$page = max(1, (int)($_GET['p'] ?? 1));
+
+$perPage = 6;
+
+$offset = ($page - 1) * $perPage;
+
+$totalPages = ceil($totalComponents / $perPage);
+
+$st = $pdo->prepare(
+    'SELECT *
+     FROM components
+     ORDER BY id DESC
+     LIMIT :limit OFFSET :offset'
+);
+
+$st->bindValue(':limit', $perPage, PDO::PARAM_INT);
+$st->bindValue(':offset', $offset, PDO::PARAM_INT);
+
+$st->execute();
+
+$items = $st->fetchAll();
 
 ob_start(); ?>
 
@@ -148,17 +171,51 @@ ob_start(); ?>
   </div>
   
   <div class="pagination-bar">
+
     <div class="pagination-info">
-      Mostrando 1 a <?= count($items) ?> de <?= $totalComponents ?: 128 ?> componentes
+
+        <?php
+        $start = $offset + 1;
+
+        $end = min(
+            $offset + count($items),
+            $totalComponents
+        );
+        ?>
+
+        Mostrando <?= $start ?>
+        a <?= $end ?>
+        de <?= $totalComponents ?>
+        componentes
+
     </div>
+
     <div class="page-numbers">
-      <a href="#" class="page-btn"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></a>
-      <a href="#" class="page-btn active">1</a>
-      <a href="#" class="page-btn">2</a>
-      <a href="#" class="page-btn">3</a>
-      <span style="color:var(--muted); padding: 0 4px;">...</span>
-      <a href="#" class="page-btn">21</a>
-      <a href="#" class="page-btn"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+
+        <?php for($i = 1; $i <= $totalPages; $i++): ?>
+
+            <a
+                href="?page=components&p=<?= $i ?>"
+                class="page-btn <?= $i == $page ? 'active' : '' ?>"
+            >
+                <?= $i ?>
+            </a>
+
+        <?php endfor; ?>
+
+    </div>
+
+</div>
+
+    <div class="page-numbers">
+      <?php for($i = 1; $i <= $totalPages; $i++): ?>
+          <a
+              href="?page=components&p=<?= $i ?>"
+              class="page-btn <?= $i == $page ? 'active' : '' ?>"
+          >
+              <?= $i ?>
+          </a>
+      <?php endfor; ?>
     </div>
   </div>
 </div>
@@ -410,7 +467,7 @@ document
 document
     .getElementById('statusFilter')
     .addEventListener('change', filtrarComponentes);
-    
+
 </script>
 
 <?php 
