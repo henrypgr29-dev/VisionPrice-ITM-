@@ -1,6 +1,16 @@
 <?php
 $pdo = db();
 
+$edit = null;
+
+if (!empty($_GET['edit'])) {
+
+    $st = $pdo->prepare('SELECT * FROM components WHERE id=?');
+    $st->execute([(int)$_GET['edit']]);
+
+    $edit = $st->fetch();
+}
+
 // Lógica de eliminación (manteniendo tu funcionalidad intacta si viene por POST)
 if (($_POST['action'] ?? '') === 'delete_component' && !empty($_POST['id'])) {
     $st = $pdo->prepare('DELETE FROM components WHERE id=?');
@@ -42,10 +52,13 @@ ob_start(); ?>
       <option>Inactivo</option>
     </select>
   </div>
-  <a href="?page=components&add=1" class="btn primary">
-    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+  <button type="button" class="btn primary" onclick="openComponentModal()">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;" viewBox="0 0 24 24">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
     Nuevo componente
-  </a>
+</button>
 </div>
 
 <div class="table-container">
@@ -83,9 +96,40 @@ ob_start(); ?>
           </td>
           <td>
             <div class="actions">
-              <a href="?page=components&edit=<?= (int)$r['id'] ?>" class="icon-btn edit" title="Editar">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-              </a>
+              <button
+                  type="button"
+                  class="icon-btn edit"
+                  title="Editar"
+                  onclick='editComponent(
+                  <?= (int)$r["id"] ?>,
+                  <?= json_encode($r["name"]) ?>,
+                  <?= json_encode($r["category"]) ?>,
+                  <?= (float)$r["price_base"] ?>,
+                  <?= (float)$r["cost"] ?>,
+                  <?= (float)$r["margin"] ?>,
+                  <?= (float)$r["labor"] ?>,
+                  <?= (float)$r["installation"] ?>,
+                  <?= (float)$r["others"] ?>,
+                  <?= json_encode($r["status"]) ?>,
+                  <?= json_encode($r["image_url"]) ?>
+                  )'>
+
+                  <svg width="18" height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      viewBox="0 0 24 24">
+
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+
+                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+
+                  </svg>
+
+              </button>
+
               <form method="post" style="display:inline; margin:0;">
                 <?= csrf_field() ?>
                 <input type="hidden" name="action" value="delete_component">
@@ -117,6 +161,174 @@ ob_start(); ?>
     </div>
   </div>
 </div>
+
+<div id="componentModal" class="modal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h3 id="componentModalTitle">Nuevo componente</h3>
+            <button type="button" onclick="closeComponentModal()">✕</button>
+        </div>
+
+        <form method="post">
+
+            <?= csrf_field() ?>
+
+            <input type="hidden" name="action" value="save_component">
+            <input type="hidden" name="id" value="0">
+            <div class="field">
+                <label>Nombre</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="field">
+                <label>Categoría</label>
+                <input type="text" name="category" required>
+            </div>
+
+            <div class="field">
+                <label>Precio base</label>
+                <input type="number" step="0.01" name="price_base" value="0">
+            </div>
+
+            <div class="field">
+                <label>Costo</label>
+                <input type="number" step="0.01" name="cost" value="0">
+            </div>
+
+            <div class="field">
+                <label>Margen</label>
+                <input type="number" step="0.01" name="margin" value="0">
+            </div>
+
+            <div class="field">
+                <label>Mano de obra</label>
+                <input type="number" step="0.01" name="labor" value="0">
+            </div>
+
+            <div class="field">
+                <label>Instalación</label>
+                <input type="number" step="0.01" name="installation" value="0">
+            </div>
+
+            <div class="field">
+                <label>Otros costos</label>
+                <input type="number" step="0.01" name="others" value="0">
+            </div>
+
+            <div class="field">
+                <label>Estado</label>
+                <select name="status">
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>URL Imagen</label>
+                <input type="text" name="image_url">
+            </div>
+
+            <div style="margin-top:20px;">
+                <button type="submit" class="btn primary">
+                    Guardar componente
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+
+function openComponentModal(){
+
+    document.getElementById('componentModal').style.display='flex';
+
+    document.getElementById('componentModalTitle').innerText =
+        'Nuevo componente';
+
+    document.querySelector('#componentModal input[name="id"]').value = 0;
+
+    document.querySelector('#componentModal input[name="name"]').value = '';
+
+    document.querySelector('#componentModal input[name="category"]').value = '';
+
+    document.querySelector('#componentModal input[name="price_base"]').value = 0;
+
+    document.querySelector('#componentModal input[name="cost"]').value = 0;
+
+    document.querySelector('#componentModal input[name="margin"]').value = 0;
+
+    document.querySelector('#componentModal input[name="labor"]').value = 0;
+
+    document.querySelector('#componentModal input[name="installation"]').value = 0;
+
+    document.querySelector('#componentModal input[name="others"]').value = 0;
+
+    document.querySelector('#componentModal select[name="status"]').value = 'Activo';
+
+    document.querySelector('#componentModal input[name="image_url"]').value = '';
+}
+
+function editComponent(
+    id,
+    name,
+    category,
+    price_base,
+    cost,
+    margin,
+    labor,
+    installation,
+    others,
+    status,
+    image_url
+){
+
+    document.getElementById('componentModal').style.display = 'flex';
+
+    document.getElementById('componentModalTitle').innerText =
+        'Editar componente';
+
+    document.querySelector('#componentModal input[name="id"]').value = id;
+
+    document.querySelector('#componentModal input[name="name"]').value = name;
+
+    document.querySelector('#componentModal input[name="category"]').value = category;
+
+    document.querySelector('#componentModal input[name="price_base"]').value = price_base;
+
+    document.querySelector('#componentModal input[name="cost"]').value = cost;
+
+    document.querySelector('#componentModal input[name="margin"]').value = margin;
+
+    document.querySelector('#componentModal input[name="labor"]').value = labor;
+
+    document.querySelector('#componentModal input[name="installation"]').value = installation;
+
+    document.querySelector('#componentModal input[name="others"]').value = others;
+
+    document.querySelector('#componentModal select[name="status"]').value = status;
+
+    document.querySelector('#componentModal input[name="image_url"]').value = image_url;
+}
+
+function closeComponentModal(){
+    document.getElementById('componentModal').style.display='none';
+}
+
+window.onclick = function(event){
+
+    const modal = document.getElementById('componentModal');
+
+    if(event.target === modal){
+        closeComponentModal();
+    }
+
+}
+
+</script>
 
 <?php 
 // Asegúrate de que tu page_wrap renderice el ob_get_clean() correctamente.
