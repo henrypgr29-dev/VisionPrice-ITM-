@@ -102,7 +102,7 @@ ob_start(); ?>
   <div class="filters-left">
     <div class="search-box">
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <input type="text" placeholder="Buscar módulo...">
+      <input type="text" id="searchModule" placeholder="Buscar módulo...">
     </div>
     <select class="filter-select">
       <option>Todos los estados</option>
@@ -240,5 +240,34 @@ ob_start(); ?>
   </div>
   <?php endif; ?>
 </div>
+
+<script>
+
+document
+    .getElementById('searchModule')
+    .addEventListener('keyup', function(){
+
+        let filtro =
+            this.value.toLowerCase();
+
+        let modulos =
+            document.querySelectorAll('.module-item');
+
+        modulos.forEach(function(modulo){
+
+            let texto =
+                modulo.innerText.toLowerCase();
+
+            if(texto.includes(filtro)){
+                modulo.style.display = '';
+            }else{
+                modulo.style.display = 'none';
+            }
+
+        });
+
+});
+
+</script>
 
 <?php page_wrap('Módulos','Gestión de módulos', ob_get_clean()); exit; ?>
