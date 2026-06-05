@@ -10,7 +10,48 @@ if (($_POST['action'] ?? '') === 'delete_module' && !empty($_POST['id'])) {
 }
 
 // Obtener lista de módulos
-$modulesList = $pdo->query('SELECT * FROM modules ORDER BY id DESC')->fetchAll();
+$totalModules = (int)$pdo->query(
+    'SELECT COUNT(*) FROM modules'
+)->fetchColumn();
+
+$page = max(
+    1,
+    (int)($_GET['p'] ?? 1)
+);
+
+$perPage = 6;
+
+$offset =
+    ($page - 1) * $perPage;
+
+$totalPages = ceil(
+    $totalModules / $perPage
+);
+
+$st = $pdo->prepare(
+    'SELECT *
+     FROM modules
+     ORDER BY id DESC
+     LIMIT :limit
+     OFFSET :offset'
+);
+
+$st->bindValue(
+    ':limit',
+    $perPage,
+    PDO::PARAM_INT
+);
+
+$st->bindValue(
+    ':offset',
+    $offset,
+    PDO::PARAM_INT
+);
+
+$st->execute();
+
+$modulesList =
+    $st->fetchAll();
 
 // Determinar el módulo activo (seleccionado para ver detalles)
 // Si no hay id en la URL (?page=modules&view=ID), seleccionamos el primero por defecto
@@ -142,12 +183,42 @@ ob_start(); ?>
       <?php endforeach; ?>
     </div>
     
-    <div style="padding: 12px; border-top: 1px solid var(--border); display: flex; justify-content: center; gap: 6px;">
-        <button class="btn outline" style="padding: 6px 10px; font-size:12px;">&lt;</button>
-        <button class="btn primary" style="padding: 6px 12px; font-size:12px;">1</button>
-        <button class="btn outline" style="padding: 6px 12px; font-size:12px;">2</button>
-        <button class="btn outline" style="padding: 6px 10px; font-size:12px;">&gt;</button>
-    </div>
+    <div class="pagination-bar">
+
+      <div class="pagination-info">
+
+          <?php
+          $start = $offset + 1;
+
+          $end = min(
+              $offset + count($modulesList),
+              $totalModules
+          );
+          ?>
+
+          Mostrando <?= $start ?>
+          a <?= $end ?>
+          de <?= $totalModules ?>
+          módulos
+
+      </div>
+
+      <div class="page-numbers">
+
+          <?php for($i = 1; $i <= $totalPages; $i++): ?>
+
+              <a
+                  href="?page=modules&p=<?= $i ?>"
+                  class="page-btn <?= $i == $page ? 'active' : '' ?>"
+              >
+                  <?= $i ?>
+              </a>
+
+          <?php endfor; ?>
+
+      </div>
+
+  </div>
   </div>
 
   <?php if ($activeModule): 
