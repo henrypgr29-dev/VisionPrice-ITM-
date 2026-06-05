@@ -11,6 +11,27 @@ if (!empty($_GET['edit'])) {
     $edit = $st->fetch();
 }
 
+if (!empty($_GET['toggle'])) {
+
+    $id = (int)$_GET['toggle'];
+
+    $st = $pdo->prepare(
+        "UPDATE components
+         SET status =
+             CASE
+                 WHEN status='Activo'
+                 THEN 'Inactivo'
+                 ELSE 'Activo'
+             END
+         WHERE id=?"
+    );
+
+    $st->execute([$id]);
+
+    header('Location: ?page=components');
+    exit;
+}
+
 // Lógica de eliminación (manteniendo tu funcionalidad intacta si viene por POST)
 if (($_POST['action'] ?? '') === 'delete_component' && !empty($_POST['id'])) {
     $st = $pdo->prepare('DELETE FROM components WHERE id=?');
@@ -114,7 +135,11 @@ ob_start(); ?>
           <td class="comp-price"><?= money($r['price_base'] ?? 0) ?></td>
           <td>
             <div class="status-wrapper">
-              <div class="toggle <?= $isActive ? 'active' : '' ?>"></div>
+              <button
+                  type="button"
+                  class="toggle <?= $isActive ? 'active' : '' ?>"
+                  onclick="toggleComponentStatus(<?= (int)$r['id'] ?>)"
+              ></button>
               <span class="badge-light <?= $isActive ? 'active' : 'inactive' ?>"><?= $isActive ? 'Activo' : 'Inactivo' ?></span>
             </div>
           </td>
@@ -374,6 +399,16 @@ function editComponent(
 
 function closeComponentModal(){
     document.getElementById('componentModal').style.display='none';
+}
+
+function toggleComponentStatus(id){
+
+    if(!confirm('¿Cambiar estado del componente?')){
+        return;
+    }
+
+    window.location =
+        '?page=components&toggle=' + id;
 }
 
 window.onclick = function(event){
