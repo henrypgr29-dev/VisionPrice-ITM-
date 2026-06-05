@@ -104,7 +104,7 @@ ob_start(); ?>
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       <input type="text" id="searchModule" placeholder="Buscar módulo...">
     </div>
-    <select class="filter-select">
+    <select class="filter-select" id="statusFilter">
       <option>Todos los estados</option>
       <option>Activo</option>
       <option>Inactivo</option>
@@ -131,7 +131,11 @@ ob_start(); ?>
           <div class="item-desc"><?= e($m['description']) ?></div>
         </div>
         <div class="item-actions">
-          <span class="badge-sm <?= $statusLower ?>"><?= e($m['status'] ?? 'Activo') ?></span>
+          <span
+              class="badge-sm <?= $statusLower ?> module-status"
+          >
+              <?= e($m['status'] ?? 'Activo') ?>
+          </span>
           <svg width="16" height="16" fill="none" stroke="#94a3b8" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </div>
       </a>
@@ -268,6 +272,41 @@ document
 
 });
 
+document
+    .getElementById('statusFilter')
+    .addEventListener('change', filtrarModulos);
+
+function filtrarModulos(){
+
+    let estado =
+        document.getElementById('statusFilter').value;
+
+    let modulos =
+        document.querySelectorAll('.module-item');
+
+    modulos.forEach(modulo => {
+
+        let estadoModulo =
+            modulo.querySelector('.module-status')
+            .textContent
+            .trim();
+
+        let mostrar = true;
+
+        if(
+            estado !== 'Todos los estados'
+            &&
+            estadoModulo !== estado
+        ){
+            mostrar = false;
+        }
+
+        modulo.style.display =
+            mostrar ? '' : 'none';
+
+    });
+
+}
 </script>
 
 <?php page_wrap('Módulos','Gestión de módulos', ob_get_clean()); exit; ?>
