@@ -1,6 +1,131 @@
 <?php
 $pdo = db();
 
+/*echo '<pre>';
+echo 'METHOD: ';
+print_r($_SERVER['REQUEST_METHOD']);
+
+echo "\n\nPOST:";
+print_r($_POST);
+echo '</pre>';
+exit;*/
+
+$allComponents = $pdo
+    ->query(
+        'SELECT id,name,category
+         FROM components
+         ORDER BY name'
+    )
+    ->fetchAll();
+
+if (
+    ($_POST['action'] ?? '')
+    === 'save_module'
+) {
+
+    /*echo '<pre>';
+    print_r($_POST);
+    echo '</pre>';
+    exit;*/
+
+    $id =
+        (int)($_POST['id'] ?? 0);
+
+    $name =
+        trim($_POST['name'] ?? '');
+
+    $description =
+        trim($_POST['description'] ?? '');
+
+    $status =
+        trim($_POST['status'] ?? 'Activo');
+
+    if ($id > 0) {
+
+        $st = $pdo->prepare(
+          'UPDATE modules
+          SET
+          name=?,
+          description=?,
+          status=?
+          WHERE id=?'
+        );
+
+        $st->execute([
+            $name,
+            $description,
+            $status,
+            $id
+        ]);
+
+    } else {
+
+        $st = $pdo->prepare(
+          'INSERT INTO modules
+          (
+              name,
+              description,
+              status
+          )
+          VALUES
+          (
+              ?,?,?
+          )'
+      );
+
+        $st->execute([
+            $name,
+            $description,
+            $status
+        ]);
+
+        $id =
+            $pdo->lastInsertId();
+    }
+
+    $pdo->prepare(
+        'DELETE FROM module_items
+         WHERE module_id=?'
+    )->execute([$id]);
+
+    foreach(
+        ($_POST['components'] ?? [])
+        as $componentId
+    ){
+
+        $qty =
+            max(
+                1,
+                (int)(
+                    $_POST['quantity'][$componentId]
+                    ?? 1
+                )
+            );
+
+        $pdo->prepare(
+            'INSERT INTO module_items
+            (
+                module_id,
+                component_id,
+                quantity
+            )
+            VALUES
+            (
+                ?,?,?
+            )'
+        )->execute([
+            $id,
+            $componentId,
+            $qty
+        ]);
+    }
+
+    header(
+        'Location: ?page=modules&view='.$id
+    );
+
+    exit;
+}
 // Lógica de eliminación
 if (($_POST['action'] ?? '') === 'delete_module' && !empty($_POST['id'])) {
     $st = $pdo->prepare('DELETE FROM modules WHERE id=?');
@@ -65,18 +190,57 @@ foreach ($modulesList as $m) {
 }
 
 // Obtener los componentes del módulo activo
+/*echo '<pre>';
+echo 'ACTIVE ID = '.$activeId;
+echo '</pre>';
+echo '<pre>';
+print_r($activeModule);
+echo '</pre>';*/
 $activeComponents = [];
+
 if ($activeModule) {
-    // Asumiendo que tienes una tabla pivot 'module_items' que relaciona módulos y componentes
-    // Se incluye un fallback a 'quantity' = 1 si no existe en la BD para efectos visuales
+
     $st = $pdo->prepare('
-        SELECT c.*, COALESCE(mi.quantity, 1) as quantity 
-        FROM components c 
-        JOIN module_items mi ON c.id = mi.component_id 
+        SELECT
+            c.*,
+            COALESCE(mi.quantity,1) AS quantity
+        FROM components c
+        INNER JOIN module_items mi
+            ON c.id = mi.component_id
         WHERE mi.module_id = ?
+        ORDER BY c.name
     ');
+
     $st->execute([$activeId]);
-    $activeComponents = $st->fetchAll();
+
+    $activeComponents = $st->fetchAll(PDO::FETCH_ASSOC);
+
+    /*echo '<pre>';
+    print_r($activeComponents);
+    echo '</pre>';*/
+}
+
+$modulesJson = [];
+
+foreach ($modulesList as $module) {
+
+    $st = $pdo->prepare("
+        SELECT component_id, quantity
+        FROM module_items
+        WHERE module_id = ?
+    ");
+
+    $st->execute([$module['id']]);
+
+    $components = $st->fetchAll(PDO::FETCH_ASSOC);
+
+    $modulesJson[$module['id']] = [
+        'id' => $module['id'],
+        'name' => $module['name'],
+        'description' => $module['description'],
+        'status' => $module['status'],
+        'components' => $components
+    ];
 }
 
 ob_start(); ?>
@@ -151,10 +315,25 @@ ob_start(); ?>
       <option>Inactivo</option>
     </select>
   </div>
-  <a href="?page=modules&add=1" class="btn primary">
-    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+  <button
+    type="button"
+    class="btn primary"
+    onclick="openModuleModal()"
+>
+    <svg width="16" height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        style="margin-right:6px;"
+        viewBox="0 0 24 24">
+
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+
+    </svg>
+
     Nuevo módulo
-  </a>
+  </button>
 </div>
 
 <div class="module-layout">
@@ -166,7 +345,11 @@ ob_start(); ?>
           $statusLower = strtolower($m['status'] ?? 'activo');
       ?>
       <a href="?page=modules&view=<?= $m['id'] ?>" class="module-item <?= $isActiveItem ? 'active' : '' ?>">
-        <img src="<?= e($m['image_url'] ?? placeholder_img($m['name'], 'Módulos', 60)) ?>" class="item-img" alt="IMG">
+      <img
+          src="<?= placeholder_img($m['name'], 'Módulos', 60) ?>"
+          class="item-img"
+          alt="IMG"
+      >
         <div class="item-content">
           <div class="item-title"><?= e($m['name']) ?></div>
           <div class="item-desc"><?= e($m['description']) ?></div>
@@ -237,9 +420,22 @@ ob_start(); ?>
         <span class="badge-sm <?= $statusLower ?>" style="padding: 4px 10px; font-size:11px;"><?= e($activeModule['status'] ?? 'Activo') ?></span>
       </div>
       <div class="detail-actions">
-        <a href="?page=modules&edit=<?= $activeModule['id'] ?>" class="btn primary" style="padding:8px 14px; font-size:13px;">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> Editar
-        </a>
+        <button
+            type="button"
+            class="btn primary"
+            style="padding:8px 14px; font-size:13px;"
+            onclick="editModule(<?= $activeModule['id'] ?>)"
+        >
+            <svg width="14" height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            Editar
+        </button>
         <form method="post" style="margin:0;">
           <?= csrf_field() ?>
           <input type="hidden" name="action" value="delete_module">
@@ -281,7 +477,9 @@ ob_start(); ?>
       </div>
       
       <div class="detail-image-box">
-        <img src="<?= e($activeModule['image_url'] ?? placeholder_img($activeModule['name'], 'Módulos', 250)) ?>" alt="Módulo">
+        <img
+          src="<?= placeholder_img($activeModule['name'], 'Módulos', 250) ?>"
+          alt="Módulo">
       </div>
     </div>
 
@@ -314,6 +512,167 @@ ob_start(); ?>
     Selecciona un módulo de la lista para ver sus detalles.
   </div>
   <?php endif; ?>
+</div>
+
+<div id="moduleModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h3 id="moduleModalTitle">
+                Nuevo módulo
+            </h3>
+
+            <button
+                type="button"
+                onclick="closeModuleModal()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+        <form method="post">
+
+            <?= csrf_field() ?>
+
+            <input
+                type="hidden"
+                name="action"
+                value="save_module"
+            >
+
+            <input
+                type="hidden"
+                name="id"
+                value="0"
+            >
+
+            <!-- Nombre -->
+            <div class="field">
+
+                <label>Nombre</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    required
+                >
+
+            </div>
+
+            <!-- Descripción -->
+            <div class="field">
+
+                <label>Descripción</label>
+
+                <textarea
+                    name="description"
+                    rows="4"
+                ></textarea>
+
+            </div>
+
+            <!-- Estado -->
+            <div class="field">
+
+                <label>Estado</label>
+
+                <select name="status">
+
+                    <option value="Activo">
+                        Activo
+                    </option>
+
+                    <option value="Inactivo">
+                        Inactivo
+                    </option>
+
+                </select>
+
+            </div>
+
+            <hr style="margin:20px 0">
+
+            <!-- Componentes -->
+            <div class="field">
+
+                <h4>Componentes incluidos</h4>
+
+                <div
+                    style="
+                        max-height:300px;
+                        overflow:auto;
+                        border:1px solid #ddd;
+                        padding:12px;
+                        border-radius:8px;
+                    "
+                >
+
+                    <?php foreach($allComponents as $c): ?>
+
+                        <div
+                            style="
+                                display:flex;
+                                align-items:center;
+                                gap:10px;
+                                margin-bottom:8px;
+                            "
+                        >
+
+                            <input
+                                type="checkbox"
+                                name="components[]"
+                                value="<?= $c['id'] ?>"
+                                class="module-component"
+                            >
+
+                            <span style="flex:1">
+
+                                <?= e($c['name']) ?>
+
+                                <?php if(!empty($c['category'])): ?>
+
+                                    <small>
+                                        (<?= e($c['category']) ?>)
+                                    </small>
+
+                                <?php endif; ?>
+
+                            </span>
+
+                            <input
+                                type="number"
+                                min="1"
+                                value="1"
+                                name="quantity[<?= $c['id'] ?>]"
+                                style="width:70px"
+                            >
+
+                        </div>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+            </div>
+
+            <div style="margin-top:20px;">
+
+                <button
+                    type="submit"
+                    class="btn primary"
+                >
+                    Guardar módulo
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
 </div>
 
 <script>
@@ -377,7 +736,116 @@ function filtrarModulos(){
 
     });
 
+
+    
 }
+
+function openModuleModal(){
+
+    document.getElementById(
+        'moduleModal'
+    ).style.display = 'flex';
+
+    document.getElementById(
+        'moduleModalTitle'
+    ).innerText =
+        'Nuevo módulo';
+
+    document.querySelector(
+        '#moduleModal input[name="id"]'
+    ).value = 0;
+
+    document.querySelector(
+        '#moduleModal input[name="name"]'
+    ).value = '';
+
+    document.querySelector(
+        '#moduleModal textarea[name="description"]'
+    ).value = '';
+
+    document.querySelector(
+        '#moduleModal select[name="status"]'
+    ).value = 'Activo';
+}
+
+function closeModuleModal(){
+
+    document.getElementById(
+        'moduleModal'
+    ).style.display = 'none';
+}
+
+const modulesData =
+<?= json_encode($modulesJson) ?>;
+
+function editModule(id){
+
+    const module = modulesData[id];
+
+    if(!module){
+        return;
+    }
+
+    openModuleModal();
+
+    document.querySelector(
+        '#moduleModal input[name="id"]'
+    ).value = module.id;
+
+    document.querySelector(
+        '#moduleModal input[name="name"]'
+    ).value = module.name;
+
+    document.querySelector(
+        '#moduleModal textarea[name="description"]'
+    ).value = module.description;
+
+    document.querySelector(
+        '#moduleModal select[name="status"]'
+    ).value = module.status;
+
+    document
+        .querySelectorAll(
+            '#moduleModal .module-component'
+        )
+        .forEach(cb => {
+
+            cb.checked = false;
+
+        });
+
+    module.components.forEach(comp => {
+
+        const checkbox =
+            document.querySelector(
+                '#moduleModal input[name="components[]"][value="' +
+                comp.component_id +
+                '"]'
+            );
+
+        if(checkbox){
+            checkbox.checked = true;
+        }
+
+        const qty =
+            document.querySelector(
+                '#moduleModal input[name="quantity[' +
+                comp.component_id +
+                ']"]'
+            );
+
+        if(qty){
+            qty.value = comp.quantity;
+        }
+
+    });
+
+    document.getElementById(
+        'moduleModalTitle'
+    ).innerText =
+        'Editar módulo';
+}
+
 </script>
 
 <?php page_wrap('Módulos','Gestión de módulos', ob_get_clean()); exit; ?>
