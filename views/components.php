@@ -41,15 +41,16 @@ ob_start(); ?>
   <div class="filters-left">
     <div class="search-box">
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <input type="text" placeholder="Buscar componente...">
+      <input type="text" id="searchComponent" placeholder="Buscar componente...">
     </div>
-    <select class="filter-select">
-      <option>Todas las categorías</option>
-      </select>
-    <select class="filter-select">
-      <option>Todos los estados</option>
-      <option>Activo</option>
-      <option>Inactivo</option>
+    <select class="filter-select" id="categoryFilter">
+    <option value="">Todas las categorías</option>
+    </select>
+
+    <select class="filter-select" id="statusFilter">
+        <option value="">Todos los estados</option>
+        <option value="Activo">Activo</option>
+        <option value="Inactivo">Inactivo</option>
     </select>
   </div>
   <button type="button" class="btn primary" onclick="openComponentModal()">
@@ -328,6 +329,88 @@ window.onclick = function(event){
 
 }
 
+document.getElementById('searchComponent').addEventListener('keyup', function(){
+
+    let filtro = this.value.toLowerCase();
+
+    let filas = document.querySelectorAll('tbody tr');
+
+    filas.forEach(function(fila){
+
+        let texto = fila.innerText.toLowerCase();
+
+        if(texto.includes(filtro)){
+            fila.style.display = '';
+        }else{
+            fila.style.display = 'none';
+        }
+
+    });
+
+});
+
+const categorias = new Set();
+
+document.querySelectorAll('.comp-cat').forEach(el => {
+    categorias.add(el.textContent.trim());
+});
+
+const categoryFilter = document.getElementById('categoryFilter');
+
+categorias.forEach(cat => {
+
+    const option = document.createElement('option');
+
+    option.value = cat;
+    option.textContent = cat;
+
+    categoryFilter.appendChild(option);
+
+});
+
+function filtrarComponentes(){
+
+    const categoria =
+        document.getElementById('categoryFilter').value;
+
+    const estado =
+        document.getElementById('statusFilter').value;
+
+    const filas =
+        document.querySelectorAll('tbody tr');
+
+    filas.forEach(fila => {
+
+        const categoriaFila =
+            fila.querySelector('.comp-cat').textContent.trim();
+
+        const estadoFila =
+            fila.querySelector('.badge-light').textContent.trim();
+
+        let mostrar = true;
+
+        if(categoria && categoriaFila !== categoria){
+            mostrar = false;
+        }
+
+        if(estado && estadoFila !== estado){
+            mostrar = false;
+        }
+
+        fila.style.display = mostrar ? '' : 'none';
+
+    });
+
+}
+
+document
+    .getElementById('categoryFilter')
+    .addEventListener('change', filtrarComponentes);
+
+document
+    .getElementById('statusFilter')
+    .addEventListener('change', filtrarComponentes);
+    
 </script>
 
 <?php 
